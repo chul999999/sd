@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>학생 상담 기초 자료</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;900&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #0d1f3c;
+  --blue: #1a3f7a;
+  --mid: #2563b0;
+  --sky: #4a8fd4;
+  --pale: #e8f2fb;
+  --pale2: #f0f6ff;
+  --accent: #ff6b35;
+  --green: #2daa7a;
+  --green-l: #d6f5ea;
+  --purple: #7c5cbf;
+  --purple-l: #ede8f8;
+  --amber-l: #fff3e0;
+  --bg: #f2f5fb;
+  --white: #ffffff;
+  --text: #141e30;
+  --sub: #5a6a88;
+  --border: #d0ddef;
+  --r: 14px;
+  --sha: 0 4px 20px rgba(13,31,60,.10);
+  --sha-sm: 0 2px 8px rgba(13,31,60,.07);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Noto Sans KR',sans-serif;background:var(--bg);min-height:100vh;color:var(--text);padding-bottom:80px;}
+
+/* ── 헤더 ── */
+.top-bar{background:linear-gradient(135deg,var(--navy) 0%,var(--blue) 100%);padding:28px 24px 80px;position:relative;overflow:hidden;}
+.top-bar::before{content:'';position:absolute;top:-40px;right:-40px;width:220px;height:220px;background:rgba(255,255,255,.05);border-radius:50%;}
+.top-bar::after{content:'';position:absolute;bottom:-60px;left:10%;width:300px;height:300px;background:rgba(255,255,255,.03);border-radius:50%;}
+.top-bar h1{color:white;font-size:1.5rem;font-weight:900;letter-spacing:-.5px;position:relative;z-index:1;}
+.top-bar p{color:rgba(255,255,255,.7);font-size:.85rem;margin-top:6px;font-family:'Gowun Dodum',sans-serif;position:relative;z-index:1;}
+
+/* ── 진행 바 ── */
+.progress-wrap{max-width:700px;margin:-40px auto 0;padding:0 16px;position:relative;z-index:10;}
+.progress-card{background:white;border-radius:var(--r);box-shadow:var(--sha);padding:20px 24px;border:1px solid var(--border);}
+.progress-labels{display:flex;justify-content:space-between;margin-bottom:10px;}
+.progress-label{font-size:.72rem;color:var(--sub);font-weight:500;text-align:center;flex:1;transition:color .3s;}
+.progress-label.active{color:var(--mid);font-weight:700;}
+.progress-label.done{color:var(--green);font-weight:600;}
+.progress-track{height:6px;background:var(--pale);border-radius:3px;overflow:hidden;}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--sky),var(--mid));border-radius:3px;transition:width .5s cubic-bezier(.4,0,.2,1);}
+.step-dots{display:flex;justify-content:space-between;margin-top:8px;}
+.step-dot{width:10px;height:10px;border-radius:50%;background:var(--border);transition:background .3s,transform .3s;}
+.step-dot.active{background:var(--mid);transform:scale(1.3);}
+.step-dot.done{background:var(--green);}
+
+/* ── 폼 래퍼 ── */
+.form-wrap{max-width:700px;margin:24px auto 0;padding:0 16px;}
+.step-section{display:none;animation:fadeIn .35s ease;}
+.step-section.active{display:block;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:translateY(0);}}
+
+/* ── 카드 ── */
+.section-card{background:white;border-radius:var(--r);box-shadow:var(--sha-sm);border:1px solid var(--border);overflow:hidden;margin-bottom:16px;}
+.section-head{padding:16px 20px;display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--pale);}
+.section-icon{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;}
+.ic-blue{background:var(--pale2);}
+.ic-green{background:var(--green-l);}
+.ic-purple{background:var(--purple-l);}
+.ic-amber{background:var(--amber-l);}
+.section-head h2{font-size:.95rem;font-weight:700;color:var(--navy);}
+.section-head p{font-size:.75rem;color:var(--sub);margin-top:2px;}
+.section-body{padding:20px;}
+
+/* ── 필드 ── */
+.field{margin-bottom:20px;}
+.field:last-child{margin-bottom:0;}
+.field label{display:block;font-size:.82rem;font-weight:600;color:var(--navy);margin-bottom:8px;}
+.field label .req{color:var(--accent);margin-left:2px;}
+.field label .opt{color:var(--sub);font-weight:400;font-size:.75rem;margin-left:4px;}
+.inp{width:100%;padding:11px 14px;border:1.5px solid var(--border);border-radius:10px;font-family:'Gowun Dodum',sans-serif;font-size:.9rem;color:var(--text);background:white;outline:none;transition:border-color .2s,box-shadow .2s;}
+.inp:focus{border-color:var(--sky);box-shadow:0 0 0 3px rgba(74,143,212,.15);}
+.inp::placeholder{color:#bbc;}
+textarea.inp{min-height:80px;resize:vertical;line-height:1.6;}
+select.inp{cursor:pointer;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%235a6a88' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:36px;}
+
+/* ── 선택지 ── */
+.choice-group{display:flex;flex-wrap:wrap;gap:8px;}
+.choice-item{display:none;}
+.choice-label{display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border:1.5px solid var(--border);border-radius:8px;font-size:.82rem;font-weight:500;color:var(--sub);cursor:pointer;background:white;transition:all .18s;user-select:none;}
+.choice-label:hover{border-color:var(--sky);color:var(--mid);background:var(--pale2);}
+input[type="radio"].choice-item:checked+.choice-label{border-color:var(--mid);background:var(--mid);color:white;}
+input[type="checkbox"].choice-item:checked+.choice-label{border-color:var(--sky);background:var(--pale);color:var(--mid);font-weight:600;}
+
+/* ── 슬라이더 ── */
+.score-display{display:flex;align-items:center;gap:12px;margin-bottom:8px;}
+.score-num-big{font-size:2rem;font-weight:900;color:var(--mid);min-width:40px;text-align:center;line-height:1;}
+.score-labels{display:flex;justify-content:space-between;font-size:.7rem;color:var(--sub);margin-top:4px;}
+.score-emoji{font-size:1.2rem;}
+input[type="range"]{width:100%;height:6px;-webkit-appearance:none;appearance:none;background:var(--pale);border-radius:3px;outline:none;cursor:pointer;}
+input[type="range"]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:var(--mid);box-shadow:0 2px 8px rgba(37,99,176,.35);cursor:pointer;transition:transform .15s;}
+input[type="range"]::-webkit-slider-thumb:active{transform:scale(1.2);}
+
+/* ── 2열 ── */
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+@media(max-width:500px){.grid-2{grid-template-columns:1fr;}}
+
+/* ── 버튼 ── */
+.nav-bar{display:flex;justify-content:space-between;align-items:center;margin-top:24px;gap:12px;}
+.btn{padding:13px 28px;border-radius:10px;border:none;font-family:'Noto Sans KR',sans-serif;font-size:.88rem;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:7px;transition:all .2s;letter-spacing:-.2px;}
+.btn-next{background:linear-gradient(135deg,var(--mid),var(--sky));color:white;box-shadow:0 4px 14px rgba(37,99,176,.3);flex:1;justify-content:center;}
+.btn-next:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(37,99,176,.4);}
+.btn-back{background:white;color:var(--sub);border:1.5px solid var(--border);min-width:100px;justify-content:center;}
+.btn-back:hover{background:var(--pale2);color:var(--navy);}
+.btn-submit{background:linear-gradient(135deg,var(--green),#1d8f60);color:white;box-shadow:0 4px 14px rgba(45,170,122,.35);flex:1;justify-content:center;font-size:1rem;}
+.btn-submit:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(45,170,122,.45);}
+.btn:disabled{opacity:.6;cursor:not-allowed;transform:none !important;}
+
+/* ── 유효성 ── */
+.err{color:#e53e3e;font-size:.75rem;margin-top:5px;display:none;}
+.field.invalid .inp,.field.invalid .choice-group{animation:shake .3s;}
+.field.invalid .err{display:block;}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+
+/* ── 전송 로딩 오버레이 ── */
+.overlay{position:fixed;inset:0;background:rgba(13,31,60,.7);z-index:100;display:none;align-items:center;justify-content:center;flex-direction:column;gap:16px;}
+.overlay.show{display:flex;}
+.spinner{width:48px;height:48px;border:4px solid rgba(255,255,255,.3);border-top-color:white;border-radius:50%;animation:spin .8s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg)}}
+.overlay p{color:white;font-size:1rem;font-weight:600;}
+
+/* ── 완료 화면 ── */
+#done-screen{display:none;max-width:700px;margin:40px auto 0;padding:0 16px;text-align:center;animation:fadeIn .5s ease;}
+.done-card{background:white;border-radius:20px;box-shadow:var(--sha);padding:48px 32px;border:1px solid var(--border);}
+.done-emoji{font-size:4rem;margin-bottom:16px;display:block;}
+.done-card h2{font-size:1.4rem;font-weight:900;color:var(--navy);margin-bottom:10px;}
+.done-card p{font-size:.9rem;color:var(--sub);font-family:'Gowun Dodum',sans-serif;line-height:1.7;}
+.done-name{background:var(--pale2);border-radius:10px;padding:14px 18px;margin:20px 0;font-size:.9rem;color:var(--mid);font-weight:700;border:1px solid var(--border);}
+.done-check{font-size:3rem;display:block;margin-bottom:8px;animation:popIn .5s cubic-bezier(.4,0,.2,1);}
+@keyframes popIn{0%{transform:scale(0)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
+
+/* ── 오류 배너 ── */
+.error-banner{background:#fff0f0;border:1px solid #ffcccc;border-radius:10px;padding:14px 18px;margin-bottom:16px;font-size:.84rem;color:#c0392b;display:none;}
+.error-banner.show{display:block;}
+
+/* ── 기타 입력 칸 ── */
+.etc-input{display:none;margin-top:10px;animation:fadeIn .25s ease;}
+.etc-input.show{display:block;}
+
+/* ── 생년월일 ── */
+.birth-wrap{display:flex;align-items:center;gap:8px;}
+.birth-fixed{font-size:.95rem;font-weight:700;color:var(--navy);padding:0 4px;white-space:nowrap;}
+.birth-sel{width:auto;min-width:80px;flex:1;}
+
+/* ── 전화번호 입력 ── */
+.phone-wrap{display:flex;align-items:center;gap:6px;}
+.phone-prefix{font-size:.95rem;font-weight:700;color:var(--navy);padding:0 4px;white-space:nowrap;}
+.phone-dash{font-size:1rem;font-weight:700;color:var(--sub);}
+.phone-part{width:80px;text-align:center;padding:11px 8px;letter-spacing:2px;font-size:.95rem;}
+
+/* ── 토스트 ── */
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--navy);color:white;padding:12px 22px;border-radius:30px;font-size:.84rem;font-weight:600;box-shadow:var(--sha);transition:transform .3s cubic-bezier(.4,0,.2,1);z-index:999;white-space:nowrap;}
+.toast.show{transform:translateX(-50%) translateY(0);}
+</style>
+</head>
+<body>
+
+<!-- 전송 로딩 오버레이 -->
+<div class="overlay" id="overlay">
+  <div class="spinner"></div>
+  <p>선생님께 전송 중...</p>
+</div>
+
+<!-- 헤더 -->
+<div class="top-bar">
+  <h1>📋 학생 상담 기초 자료</h1>
+  <p>담임 선생님과의 상담을 위해 솔직하게 작성해 주세요 🙂 비밀은 지켜집니다.</p>
+</div>
+
+<!-- 진행 바 -->
+<div class="progress-wrap" id="progress-wrap">
+  <div class="progress-card">
+    <div class="progress-labels">
+      <span class="progress-label" id="lbl-0">👤 기본</span>
+      <span class="progress-label" id="lbl-1">🏠 가족</span>
+      <span class="progress-label" id="lbl-2">🎮 관심사</span>
+      <span class="progress-label" id="lbl-3">🏫 학교</span>
+      <span class="progress-label" id="lbl-4">📚 학습</span>
+      <span class="progress-label" id="lbl-5">💛 정서</span>
+      <span class="progress-label" id="lbl-6">🔭 진로</span>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="progress-fill" style="width:0%"></div>
+    </div>
+    <div class="step-dots">
+      <div class="step-dot" id="dot-0"></div>
+      <div class="step-dot" id="dot-1"></div>
+      <div class="step-dot" id="dot-2"></div>
+      <div class="step-dot" id="dot-3"></div>
+      <div class="step-dot" id="dot-4"></div>
+      <div class="step-dot" id="dot-5"></div>
+      <div class="step-dot" id="dot-6"></div>
+    </div>
+  </div>
+</div>
+
+<!-- 폼 -->
+<div class="form-wrap" id="form-wrap">
+
+  <!-- ① 기본 인적사항 -->
+  <div class="step-section" id="step-0">
+    <div class="section-card">
+      <div class="section-head">
+        <div class="section-icon ic-blue">👤</div>
+        <div><h2>기본 인적사항</h2><p>이름, 생년월일, MBTI 등 기본 정보를 입력해 주세요.</p></div>
+      </div>
+      <div class="section-body">
+        <div class="grid-2">
+          <div class="field">
+            <label>반</label>
+            <input class="inp" type="text" id="class-num" value="1반" readonly style="background:#f4f7fc;color:var(--navy);font-weight:700;cursor:default;">
+          </div>
+          <div class="field" id="f-number">
+            <label>번호 <span class="req">*</span></label>
+            <input class="inp" type="number" id="student-number" min="1" max="40" placeholder="예: 15">
+            <div class="err">번호를 입력해 주세요.</div>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="field" id="f-name">
+            <label>이름 <span class="req">*</span></label>
+            <input class="inp" type="text" id="name" placeholder="홍길동" autocomplete="off">
+            <div class="err">이름을 입력해 주세요.</div>
+          </div>
+          <div class="field" id="f-birth">
+            <label>생년월일 <span class="req">*</span></label>
+            <div class="birth-wrap">
+              <span class="birth-fixed">2012년</span>
+              <select class="inp birth-sel" id="birth-month" onchange="updateBirthDay()">
+                <option value="">월</option>
+                <option value="01">1월</option><option value="02">2월</option>
+                <option value="03">3월</option><option value="04">4월</option>
+                <option value="05">5월</option><option value="06">6월</option>
+                <option value="07">7월</option><option value="08">8월</option>
+                <option value="09">9월</option><option value="10">10월</option>
+                <option value="11">11월</option><option value="12">12월</option>
+              </select>
+              <select class="inp birth-sel" id="birth-day">
+                <option value="">일</option>
+              </select>
+            </div>
+            <div class="err">생년월일을 선택해 주세요.</div>
+          </div>
+        </div>
+        <div class="field" id="f-gender">
+          <label>성별 <span class="req">*</span></label>
+          <div class="choice-group">
+            <input type="radio" class="choice-item" name="gender" id="g-m" value="남"><label class="choice-label" for="g-m">남</label>
+            <input type="radio" class="choice-item" name="gender" id="g-f" value="여"><label class="choice-label" for="g-f">여</label>
+          </div>
+          <div class="err">성별을 선택해 주세요.</div>
+        </div>
+        <div class="grid-2">
+          <div class="field" id="f-phone">
+            <label>연락처 (본인) <span class="req">*</span></label>
+            <div class="phone-wrap">
+              <span class="phone-prefix">010</span>
+              <span class="phone-dash">-</span>
+              <input class="inp phone-part" type="tel" id="phone-mid" maxlength="4" placeholder="0000" oninput="phoneInput(this,'phone-end')">
+              <span class="phone-dash">-</span>
+              <input class="inp phone-part" type="tel" id="phone-end" maxlength="4" placeholder="0000">
+            </div>
+            <div class="err">연락처를 입력해 주세요.</div>
+          </div>
+          <div class="field">
+            <label>보호자 연락처 <span class="opt">(선택)</span></label>
+            <div class="phone-wrap">
+              <span class="phone-prefix">010</span>
+              <span class="phone-dash">-</span>
+              <input class="inp phone-part" type="tel" id="parent-mid" maxlength="4" placeholder="0000" oninput="phoneInput(this,'parent-end')">
+              <span class="phone-dash">-</span>
+              <input class="inp phone-part" type="tel" id="parent-end" maxlength="4" placeholder="0000">
+            </div>
+          </div>
+        </div>
+        <div class="field" id="f-addr">
+          <label>주소 <span class="req">*</span></label>
+          <input class="inp" type="text" id="addr-main" placeholder="예: 서울시 강남구 역삼동" style="margin-bottom:8px;">
+          <input class="inp" type="text" id="addr-detail" placeholder="상세 주소 (아파트명, 동·호수 등)">
+          <div class="err">주소를 입력해 주세요.</div>
+        </div>
+        <div class="field" id="f-moved">
+          <label>중학교 입학 후 이사한 적이 있나요? <span class="req">*</span></label>
+          <div class="choice-group">
+            <input type="radio" class="choice-item" name="moved" id="mv-n" value="없음" onchange="toggleMoved()"><label class="choice-label" for="mv-n">없음</label>
+            <input type="radio" class="choice-item" name="moved" id="mv-y" value="있음" onchange="toggleMoved()"><label class="choice-label" for="mv-y">있음</label>
+          </div>
+          <div class="etc-input" id="etc-moved" style="margin-top:10px;">
+            <input class="inp" type="text" id="moved-detail" placeholder="예: 1학년 때 서울 → 경기 이사">
+          </div>
+          <div class="err">선택해 주세요.</div>
+        </div>
+        <div class="field">
+          <label>나의 MBTI <span class="opt">(선택)</span></label>
+          <select class="inp" id="mbti">
+            <option value="">-- 선택해 주세요 --</option>
+            <option>ISTJ</option><option>ISFJ</option><option>INFJ</option><option>INTJ</option>
+            <option>ISTP</option><option>ISFP</option><option>INFP</option><option>INTP</option>
+            <option>ESTP</option><option>ESFP</option><option>ENFP</option><option>ENTP</option>
+            <option>ESTJ</option><option>ESFJ</option><option>ENFJ</option><option>ENTJ</option>
+            <option>모름</option>
+          </select>
+        </div>
+      </div>
+    </div>
+    <div class="nav-bar"><button class="btn btn-next" onclick="nextStep()">다음 단계 →</button></div>
+  </div>
+
+  <!-- ② 가족 관계 -->
+  <div class="step-section" id="step-1">
+    <div class="section-card">
+      <div class="section-head">
+        <div class="section-icon ic-blue">🏠</div>
+        <div><h2>가족 관계</h2><p>함께 사는 가족과 가족과의 관계를 알려 주세요.</p></div>
+      </div>
+      <div class="section-body">
+        <div class="field" id="f-family">
+          <label>함께 사는 가족을 모두 선택해 주세요 <span class="req">*</span></label>
+          <div class="choice-group">
+            <input type="checkbox" class="choice-item" name="family" id="fam-dad" value="부"><label class="choice-label" for="fam-dad">아버지</label>
+            <input type="checkbox" class="choice-item" name="family" id="fam-mom" value="모"><label class="choice-label" for="fam-mom">어머니</label>
+            <input type="checkbox" class="choice-item" name="family" id="fam-gp" value="조부모"><label class="choice-label" for="fam-gp">조부모</label>
+            <input type="checkbox" class="choice-item" name="family" id="fam-sib" value="형제자매"><label class="choice-label" for="fam-sib">형제/자매</label>
+            <input type="checkbox" class="choice-item" name="family" id="fam-etc" value="기타" onchange="toggleEtc(this,'etc-family')"><label class="choice-label" for="fam-etc">기타</label>
+          </div>
+          <div class="etc-input" id="etc-family"><input class="inp" type="text" id="etc-family-text" placeholder="함께 사는 가족을 직접 입력해 주세요"></div>
+          <div class="err">최소 1개 선택해 주세요.</div>
+        </div>
+        <div class="field" id="f-sibling">
+          <label>형제자매 중 몇 째인가요? <span class="req">*</span></label>
+          <div class="choice-group">
+            <input type="radio" class="choice-item" name="sibling" id="sib-0" value="외동" onchange="toggleSiblingCount()"><label class="choice-label" for="sib-0">외동</label>
+            <input type="radio" class="choice-item" name="sibling" id="sib-1" value="첫째" onchange="toggleSiblingCount()"><label class="choice-label" for="sib-1">첫째</label>
+            <input type="radio" class="choice-item" name="sibling" id="sib-2" value="둘째" onchange="toggleSiblingCount()"><label class="choice-label" for="sib-2">둘째</label>
+            <input type="radio" class="choice-item" name="sibling" id="sib-3" value="셋째 이상" onchange="toggleSiblingCount()"><label class="choice-label" for="sib-3">셋째 이상</label>
+          </div>
+          <div class="err">선택해 주세요.</div>
+        </div>
+        <div class="field etc-input" id="f-sibling-count">
+          <label>형제자매는 모두 몇 명인가요? <span class="opt">(본인 포함)</span></label>
+          <div class="choice-group">
+            <input type="radio" class="choice-item" name="sibling-count" id="sc-1" value="2명"><label class="choice-label" for="sc-1">2명</label>
+            <input type="radio" class="choice-item" name="sibling-count" id="sc-2" value="3명"><label class="choice-label" for="sc-2">3명</label>
+            <input type="radio" class="choice-item" name="sibling-count" id="sc-3" value="4명"><label class="choice-label" for="sc-3">4명</label>
+            <input type="radio" class="choice-item" name="sibling-count" id="sc-4" value="5명 이상"><label class="choice-label" for="sc-4">5명 이상</label>
+          </div>
+        </div>
+        <div class="field" id="f-family-talk">
+          <label>가족과의 대화는 어느 정도인가요? <span class="req">*</span></label>
+          <div class="choice-group">
+            <input type="radio" class="choice-item" name="family-talk" id="ft-1" value="매우 많음"><label class="choice-label" for="ft-1">매우 많음</label>
+            <input type="radio" class="choice-item" name="family-talk" id="ft-2" value="보통"><label class="choice-label" for="ft-2">보통</label>
+            <input type="radio" class="choice-item" name="family-talk" id="ft-3" value="적음"><label class="choice-label" for="ft-3">적음</label>
+            <input type="radio" class="choice-item" name="family-talk" id="ft-4" value="거의 없음"><label class="choice-label" for="ft-4">거의 없음</label>
+          </div>
+          <div class="err">선택해 주세요.</div>
+        </div>
+        <div class="field"><label>가족에 대해 선생님께 전하고 싶은 말 <span class="opt">(선택)</span></label><textarea class="inp" id="family-note" placeholder="자유롭게 적어 주세요..."></textarea></div>
+      </div>
+    </div>
+    <div class="nav-bar">
+      <button class="btn btn-back" onclick="prevStep()">← 이전</button>
+      <button class="btn btn-next" onclick="nextStep()">다음 단계 →</button>
+    </div>
+  </div>
+
+  <!-- ③ 관심사 & 여가 -->
+  <div class="step-section" id="step-2">
+    <div class="section-card">
+      <div class="section-head">
+        <div class="section-icon ic-green">🎮</div>
+        <div><h2>관심사 & 여가생활</h2><p>내가 좋아하는 것과 여가시간에 하는 활동을 알려 주세요.</p></div>
+      </div>
+      <div class="section-body">
+        <div class="field" id="f-likes">
+          <label>내가 좋아하는 것을 모두 골라 주세요 <span class="req">*</span></label>
+          <div class="choice-group">
+            <input type="checkbox" class="choice-item" name="likes" id="lk-music" value="음악 감상"><label class="choice-label" for="lk-music">🎵 음악 감상</label>
+            <input type="checkbox" class="choice-item" name="likes" id="lk-game" value="게임"><label class="choice-label" for="lk-game">🎮 게임</label>
+            <input type="checkbox" class="choice-item" name="likes" id="lk-book" value="독서"><label class="choice-label" for="lk-book">📖 독서</label>
+            <input type="checkbox" class="choice-item" name="likes" id="lk-sport" value="운동"><label class="choice-label" for="lk-sport">⚽ 운동</label>
+            <input type="checkbox" class="choice-item" name="likes" id="lk-art" value="그림·미술"><label class="choice-label" for="lk-art">🎨 그림·미술</label>
+            <input type="checkbox" class="choice-item" name="likes" id="lk-movie" value="영화·드라마"><label class="choice-label" for="lk-movie">🎬 영화·드라마</label>
+            <input type="checkbox" class="choice-item" name="likes" id="lk-cook" value="요리"><label class="choice-label" for="lk-cook">🍳 요리</label>
+            <input type="checkbox" class="choice-item" name="likes" id="lk-animal" value="동물"><label class="choice-label" for="lk-animal">🐾 동물</label>
+            <input type="checkbox" class="choice-item" name="likes" id="lk-sns" value="SNS"><label class="choice-label" for="lk-sns">📱 SNS</label>
+            <input type="checkbox" class="choice-item" name="likes" id="lk-yt" value="유튜브"><label class="choice-label" for="lk-yt">▶️ 유튜브</label>
+            <input type="checkbox" class="choice-item" name="likes" id="lk-dance" value="춤·노래"><label class="choice-label" for="lk-dance">🎤 춤·노래</label>
+            <input type="checkbox" class="choice-item" name="likes" id="lk-etc" value="기타" onchange="toggleEtc(this,'etc-likes')"><label class="choice-label" for="lk-etc">기타</label>
+          </div>
+          <div class="etc-input" id="etc-likes"><input class="inp" type="text" id="etc-likes-text" placeholder="좋아하는 것을 직접 입력해 주세요"></div>
+          <div class="err">최소 1개 선택해 주세요.</div>
+        </div>
+        <div class="field" id="f-leisure">
+          <label>여가시간에 주로 무엇을 하나요? <span class="req">*</span></label>
+          <div class="choice-group">
+            <input type="checkbox" class="choice-item" name="leisure" id="ls-yt" value="유튜브·넷플릭스"><label class="choice-label" for="ls-yt">📺 유튜브·넷플릭스</label>
+            <input type="checkbox" class="choice-item" name="leisure" id="ls-game" value="게임"><label class="choice-label" for="ls-game">🎮 게임</label>
+            <input type="checkbox" class="choice-item" name="leisure" id="ls-friend" value="친구와 만남"><label class="choice-label" for="ls-friend">👫 친구와 만남</label>
+            <input type="checkbox" class="choice-item" name="leisure" id="ls-sport" value="운동"><label class="choice-label" for="ls-sport">🏃 운동</label>
+            <input type="checkbox" class="choice-item" name="leisure" id="ls-music" value="음악 감상"><label class="choice-label" for="ls-music">🎵 음악 감상</label>
+            <input type="checkbox" class="choice-item" name="leisure" id="ls-book" value="독서"><label class="choice-label" for="ls-book">📖 독서</label>
+            <input type="checkbox" class="choice-item" name="leisure" id="ls-hagwon" value="학원"><label class="choice-label" for="ls-hagwon">📝 학원</label>
+            <input type="checkbox" class="choice-item" name="leisure" id="ls-rest" value="그냥 쉼"><label class="choice-label" for="ls-rest">😴 그냥 쉼</label>
+            <input type="checkbox" class="choice-item" name="leisure" id="ls-etc" value="기타" onchange="toggleEtc(this,'etc-leisure')"><label class="choice-label" for="ls-etc">기타</label>
+          </div>
+          <div class="etc-input" id="etc-leisure"><input class="inp" type="text" id="etc-leisure-text" placeholder="여가활동을 직접 입력해 주세요"></div>
+          <div class="err">최소 1개 선택해 주세요.</div>
+        </div>
+        <div class="field" id="f-leisure-time">
+          <label>하루 여가시간은 얼마나 되나요? <span class="req">*</span></label>
+          <div class="choice-group">
+            <input type="radio" class="choice-item" name="leisure-time" id="lt-1" value="1시간 미만"><label class="choice-label" for="lt-1">1시간 미만</label>
+            <input type="radio" class="choice-item" name="leisure-time" id="lt-2" value="1~2시간"><label class="choice-label" for="lt-2">1~2시간</label>
+            <input type="radio" class="choice-item" name="leisure-time" id="lt-3" value="2~3시간"><label class="choice-label" for="lt-3">2~3시간</label>
+            <input type="radio" class="choice-item" name="leisure-time" id="lt-4" value="3시간 이상"><label class="choice-label" for="lt-4">3시간 이상</label>
+          </div>
+          <div class="err">선택해 주세요.</div>
+        </div>
+        <div class="field"><label>취미나 특기가 있다면? <span class="opt">(선택)</span></label><input class="inp" type="text" id="hobby" placeholder="예: 기타 연주, 그림 그리기..."></div>
+      </div>
+    </div>
+    <div class="nav-bar">
+      <button class="btn btn-back" onclick="prevStep()">← 이전</button>
+      <button class="btn btn-next" onclick="nextStep()">다음 단계 →</button>
+    </div>
+  </div>
+
+  <!-- ④ 학교생활 -->
+  <div class="step-section" id="step-3">
+    <div class="section-card">
+      <div class="section-head">
+        <div class="section-icon ic-blue">🏫</div>
+        <div><h2>학교생활 및 교우관계</h2><p>학교에서의 생활과 친구 관계를 알려 주세요.</p></div>
+      </div>
+      <div class="section-body">
+        <div class="field">
+          <label>학교생활이 즐거운 편인가요? <span class="req">*</span></label>
+          <div class="score-display">
+            <span class="score-emoji" id="emoji-school">😐</span>
+            <div style="flex:1;">
+              <input type="range" id="school-happy" min="1" max="5" value="3" oninput="updateScore('school-happy','score-school','emoji-school',['😢','😕','😐','😊','😄'])">
+              <div class="score-labels"><span>매우 불만족</span><span>매우 만족</span></div>
+            </div>
+            <span class="score-num-big" id="score-school">3</span>
+          </div>
+        </div>
+        <div class="field" id="f-friends">
+          <label>친한 친구가 있나요? <span class="req">*</span></label>
+          <div class="choice-group">
+            <input type="radio" class="choice-item" name="friends" id="fr-1" value="많다"><label class="choice-label" for="fr-1">많다</label>
+            <input type="radio" class="choice-item" name="friends" id="fr-2" value="몇 명 있다"><label class="choice-label" for="fr-2">몇 명 있다</label>
+            <input type="radio" class="choice-item" name="friends" id="fr-3" value="거의 없다"><label class="choice-label" for="fr-3">거의 없다</label>
+          </div>
+          <div class="err">선택해 주세요.</div>
+        </div>
+        <div class="field">
+          <label>학교에서 어려운 점이 있나요? <span class="opt">(복수 선택 가능)</span></label>
+          <div class="choice-group">
+            <input type="checkbox" class="choice-item" name="school-hard" id="sh-1" value="친구관계"><label class="choice-label" for="sh-1">친구관계</label>
+            <input type="checkbox" class="choice-item" name="school-hard" id="sh-2" value="선생님과의 관계"><label class="choice-label" for="sh-2">선생님과의 관계</label>
+            <input type="checkbox" class="choice-item" name="school-hard" id="sh-3" value="수업"><label class="choice-label" for="sh-3">수업</label>
+            <input type="checkbox" class="choice-item" name="school-hard" id="sh-4" value="급식"><label class="choice-label" for="sh-4">급식</label>
+            <input type="checkbox" class="choice-item" name="school-hard" id="sh-5" value="없음"><label class="choice-label" for="sh-5">없음</label>
+            <input type="checkbox" class="choice-item" name="school-hard" id="sh-6" value="기타" onchange="toggleEtc(this,'etc-school')"><label class="choice-label" for="sh-6">기타</label>
+          </div>
+          <div class="etc-input" id="etc-school"><input class="inp" type="text" id="etc-school-text" placeholder="어려운 점을 직접 입력해 주세요"></div>
+        </div>
+        <div class="field" id="f-friend-names">
+          <label>학급에 친한 친구가 있다면 이름을 작성해 주세요 <span class="req">*</span></label>
+          <textarea class="inp" id="friend-names" placeholder="예: 김민준, 이지은..."></textarea>
+          <div class="err">작성해 주세요. 없다면 "없음"으로 입력해 주세요.</div>
+        </div>
+        <div class="grid-2">
+          <div class="field" id="f-merit">
+            <label>작년에 받은 상점 <span class="req">*</span></label>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <input class="inp" type="number" id="merit-point" min="0" placeholder="예: 5" style="flex:1;">
+              <span style="font-size:.9rem;color:var(--sub);font-weight:600;white-space:nowrap;">점</span>
+            </div>
+            <div class="err">입력해 주세요. 없다면 0을 입력해 주세요.</div>
+          </div>
+          <div class="field" id="f-demerit">
+            <label>작년에 받은 벌점 <span class="req">*</span></label>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <input class="inp" type="number" id="demerit-point" min="0" placeholder="예: 0" style="flex:1;">
+              <span style="font-size:.9rem;color:var(--sub);font-weight:600;white-space:nowrap;">점</span>
+            </div>
+            <div class="err">입력해 주세요. 없다면 0을 입력해 주세요.</div>
+          </div>
+        </div>
+        <div class="field" id="f-school-note"><label>학교생활에서 힘든 점 <span class="req">*</span></label><textarea class="inp" id="school-note" placeholder="자유롭게 적어 주세요. 없다면 "없음"으로 적어 주세요."></textarea><div class="err">내용을 입력해 주세요.</div></div>
+      </div>
+    </div>
+    <div class="nav-bar">
+      <button class="btn btn-back" onclick="prevStep()">← 이전</button>
+      <button class="btn btn-next" onclick="nextStep()">다음 단계 →</button>
+    </div>
+  </div>
+
+  <!-- ⑤ 학습 -->
+  <div class="step-section" id="step-4">
+    <div class="section-card">
+      <div class="section-head">
+        <div class="section-icon ic-purple">📚</div>
+        <div><h2>학습 습관 및 성적</h2><p>공부 습관과 좋아하는 과목을 알려 주세요.</p></div>
+      </div>
+      <div class="section-body">
+        <div class="field" id="f-study-time">
+          <label>하루 평균 공부 시간은? <span class="req">*</span></label>
+          <div class="choice-group">
+            <input type="radio" class="choice-item" name="study-time" id="st-1" value="30분 미만"><label class="choice-label" for="st-1">30분 미만</label>
+            <input type="radio" class="choice-item" name="study-time" id="st-2" value="30분~1시간"><label class="choice-label" for="st-2">30분~1시간</label>
+            <input type="radio" class="choice-item" name="study-time" id="st-3" value="1~2시간"><label class="choice-label" for="st-3">1~2시간</label>
+            <input type="radio" class="choice-item" name="study-time" id="st-4" value="2시간 이상"><label class="choice-label" for="st-4">2시간 이상</label>
+          </div>
+          <div class="err">선택해 주세요.</div>
+        </div>
+        <div class="grid-2">
+          <div class="field"><label>어려운 과목 <span class="opt">(선택)</span></label><input class="inp" type="text" id="hard-subject" placeholder="예: 수학, 영어..."></div>
+          <div class="field"><label>좋아하는 과목 <span class="opt">(선택)</span></label><input class="inp" type="text" id="fav-subject" placeholder="예: 음악, 체육..."></div>
+        </div>
+        <div class="field" id="f-academy">
+          <label>학원이나 과외를 받고 있나요? <span class="req">*</span></label>
+          <div class="choice-group">
+            <input type="radio" class="choice-item" name="academy" id="ac-y" value="예"><label class="choice-label" for="ac-y">예</label>
+            <input type="radio" class="choice-item" name="academy" id="ac-n" value="아니오"><label class="choice-label" for="ac-n">아니오</label>
+          </div>
+          <div class="err">선택해 주세요.</div>
+        </div>
+        <div class="field" id="f-grade">
+          <label>중학교 1학년 평균 성적은? <span class="req">*</span></label>
+          <div class="choice-group">
+            <input type="radio" class="choice-item" name="grade-level" id="gl-1" value="평균 50점 이하"><label class="choice-label" for="gl-1">50점 이하</label>
+            <input type="radio" class="choice-item" name="grade-level" id="gl-2" value="50~60점대"><label class="choice-label" for="gl-2">50~60점대</label>
+            <input type="radio" class="choice-item" name="grade-level" id="gl-3" value="60~70점대"><label class="choice-label" for="gl-3">60~70점대</label>
+            <input type="radio" class="choice-item" name="grade-level" id="gl-4" value="70~80점대"><label class="choice-label" for="gl-4">70~80점대</label>
+            <input type="radio" class="choice-item" name="grade-level" id="gl-5" value="80~90점대"><label class="choice-label" for="gl-5">80~90점대</label>
+            <input type="radio" class="choice-item" name="grade-level" id="gl-6" value="90~100점대"><label class="choice-label" for="gl-6">90~100점대</label>
+          </div>
+          <div class="err">선택해 주세요.</div>
+        </div>
+      </div>
+    </div>
+    <div class="nav-bar">
+      <button class="btn btn-back" onclick="prevStep()">← 이전</button>
+      <button class="btn btn-next" onclick="nextStep()">다음 단계 →</button>
+    </div>
+  </div>
+
+  <!-- ⑥ 심리·정서 -->
+  <div class="step-section" id="step-5">
+    <div class="section-card">
+      <div class="section-head">
+        <div class="section-icon ic-purple">💛</div>
+        <div><h2>심리·정서 상태</h2><p>요즘 기분과 스트레스에 대해 솔직하게 알려 주세요.</p></div>
+      </div>
+      <div class="section-body">
+        <div class="field">
+          <label>요즘 기분은 어떤 편인가요? <span class="req">*</span></label>
+          <div class="score-display">
+            <span class="score-emoji" id="emoji-mood">😐</span>
+            <div style="flex:1;">
+              <input type="range" id="mood-score" min="1" max="5" value="3" oninput="updateScore('mood-score','score-mood','emoji-mood',['😢','😕','😐','😊','😄'])">
+              <div class="score-labels"><span>매우 나쁨</span><span>매우 좋음</span></div>
+            </div>
+            <span class="score-num-big" id="score-mood">3</span>
+          </div>
+        </div>
+        <div class="field" id="f-stress">
+          <label>요즘 스트레스를 받고 있나요? <span class="req">*</span></label>
+          <div class="choice-group">
+            <input type="radio" class="choice-item" name="stress" id="str-1" value="거의 없다"><label class="choice-label" for="str-1">거의 없다</label>
+            <input type="radio" class="choice-item" name="stress" id="str-2" value="조금 있다"><label class="choice-label" for="str-2">조금 있다</label>
+            <input type="radio" class="choice-item" name="stress" id="str-3" value="많다"><label class="choice-label" for="str-3">많다</label>
+            <input type="radio" class="choice-item" name="stress" id="str-4" value="매우 많다"><label class="choice-label" for="str-4">매우 많다</label>
+          </div>
+          <div class="err">선택해 주세요.</div>
+        </div>
+        <div class="field">
+          <label>스트레스의 주된 원인은? <span class="opt">(복수 선택 가능)</span></label>
+          <div class="choice-group">
+            <input type="checkbox" class="choice-item" name="stress-reason" id="sr-1" value="공부"><label class="choice-label" for="sr-1">📚 공부</label>
+            <input type="checkbox" class="choice-item" name="stress-reason" id="sr-2" value="친구"><label class="choice-label" for="sr-2">👫 친구</label>
+            <input type="checkbox" class="choice-item" name="stress-reason" id="sr-3" value="가족"><label class="choice-label" for="sr-3">🏠 가족</label>
+            <input type="checkbox" class="choice-item" name="stress-reason" id="sr-4" value="외모"><label class="choice-label" for="sr-4">🪞 외모</label>
+            <input type="checkbox" class="choice-item" name="stress-reason" id="sr-5" value="미래"><label class="choice-label" for="sr-5">🔭 미래</label>
+            <input type="checkbox" class="choice-item" name="stress-reason" id="sr-6" value="기타" onchange="toggleEtc(this,'etc-stress')"><label class="choice-label" for="sr-6">기타</label>
+          </div>
+          <div class="etc-input" id="etc-stress"><input class="inp" type="text" id="etc-stress-text" placeholder="스트레스 원인을 직접 입력해 주세요"></div>
+        </div>
+        <div class="field" id="f-confide">
+          <label>고민이 생기면 주로 누구와 이야기하나요? <span class="req">*</span></label>
+          <div class="choice-group">
+            <input type="radio" class="choice-item" name="confide" id="co-1" value="부모님"><label class="choice-label" for="co-1">부모님</label>
+            <input type="radio" class="choice-item" name="confide" id="co-2" value="친구"><label class="choice-label" for="co-2">친구</label>
+            <input type="radio" class="choice-item" name="confide" id="co-3" value="선생님"><label class="choice-label" for="co-3">선생님</label>
+            <input type="radio" class="choice-item" name="confide" id="co-4" value="혼자 해결"><label class="choice-label" for="co-4">혼자 해결</label>
+            <input type="radio" class="choice-item" name="confide" id="co-5" value="기타" onchange="toggleEtc(this,'etc-confide')"><label class="choice-label" for="co-5">기타</label>
+          </div>
+          <div class="etc-input" id="etc-confide"><input class="inp" type="text" id="etc-confide-text" placeholder="누구와 이야기하는지 직접 입력해 주세요"></div>
+          <div class="err">선택해 주세요.</div>
+        </div>
+        <div class="field"><label>요즘 힘든 점이나 선생님께 하고 싶은 말 <span class="opt">(선택)</span></label><textarea class="inp" id="mental-note" placeholder="솔직하게 적어 주세요. 비밀은 지켜집니다..."></textarea></div>
+      </div>
+    </div>
+    <div class="nav-bar">
+      <button class="btn btn-back" onclick="prevStep()">← 이전</button>
+      <button class="btn btn-next" onclick="nextStep()">다음 단계 →</button>
+    </div>
+  </div>
+
+  <!-- ⑦ 진로 -->
+  <div class="step-section" id="step-6">
+    <div class="section-card">
+      <div class="section-head">
+        <div class="section-icon ic-amber">🔭</div>
+        <div><h2>진로 희망</h2><p>장래 희망과 진학 계획을 알려 주세요.</p></div>
+      </div>
+      <div class="section-body">
+        <div class="field" id="f-job"><label>희망 직업 <span class="req">*</span></label><input class="inp" type="text" id="job" placeholder="예: 의사, 유튜버, 프로게이머..."><div class="err">희망 직업을 입력해 주세요. 없다면 "미정"으로 적어 주세요.</div></div>
+        <div class="field"><label>희망 직업을 선택한 이유 <span class="opt">(선택)</span></label><textarea class="inp" id="job-reason" placeholder="왜 그 직업을 꿈꾸게 되었나요?"></textarea></div>
+        <div class="field" id="f-highschool">
+          <label>고등학교 진학 희망 계열 <span class="req">*</span></label>
+          <div class="choice-group">
+            <input type="radio" class="choice-item" name="highschool" id="hs-1" value="일반고"><label class="choice-label" for="hs-1">일반고</label>
+            <input type="radio" class="choice-item" name="highschool" id="hs-2" value="특성화고"><label class="choice-label" for="hs-2">특성화고</label>
+            <input type="radio" class="choice-item" name="highschool" id="hs-3" value="마이스터고"><label class="choice-label" for="hs-3">마이스터고</label>
+            <input type="radio" class="choice-item" name="highschool" id="hs-4" value="외국어고"><label class="choice-label" for="hs-4">외국어고</label>
+            <input type="radio" class="choice-item" name="highschool" id="hs-5" value="영재고"><label class="choice-label" for="hs-5">영재고</label>
+            <input type="radio" class="choice-item" name="highschool" id="hs-6" value="과학고"><label class="choice-label" for="hs-6">과학고</label>
+            <input type="radio" class="choice-item" name="highschool" id="hs-7" value="자사고"><label class="choice-label" for="hs-7">자사고</label>
+            <input type="radio" class="choice-item" name="highschool" id="hs-8" value="예술·체육고"><label class="choice-label" for="hs-8">예술·체육고</label>
+            <input type="radio" class="choice-item" name="highschool" id="hs-9" value="아직 모름"><label class="choice-label" for="hs-9">아직 모름</label>
+          </div>
+          <div class="err">선택해 주세요.</div>
+        </div>
+        <div class="field" id="f-career-talk">
+          <label>진로에 대해 부모님과 대화를 나누나요? <span class="req">*</span></label>
+          <div class="choice-group">
+            <input type="radio" class="choice-item" name="career-talk" id="ct-1" value="자주"><label class="choice-label" for="ct-1">자주</label>
+            <input type="radio" class="choice-item" name="career-talk" id="ct-2" value="가끔"><label class="choice-label" for="ct-2">가끔</label>
+            <input type="radio" class="choice-item" name="career-talk" id="ct-3" value="거의 안 함"><label class="choice-label" for="ct-3">거의 안 함</label>
+          </div>
+          <div class="err">선택해 주세요.</div>
+        </div>
+
+        <!-- 오류 배너 -->
+        <div class="error-banner" id="error-banner">
+          ⚠️ 전송 중 오류가 발생했습니다. Apps Script 웹 앱 URL을 확인하거나 잠시 후 다시 시도해 주세요.
+        </div>
+      </div>
+    </div>
+    <div class="nav-bar">
+      <button class="btn btn-back" onclick="prevStep()">← 이전</button>
+      <button class="btn btn-submit" id="submit-btn" onclick="submitForm()">✅ 제출하기</button>
+    </div>
+  </div>
+
+</div><!-- /form-wrap -->
+
+<!-- 완료 화면 -->
+<div id="done-screen">
+  <div class="done-card">
+    <span class="done-check">✅</span>
+    <h2>제출 완료!</h2>
+    <p>상담 기초 자료가 선생님께 성공적으로 전달되었습니다.<br>솔직하게 작성해 주어서 고마워요 😊</p>
+    <div class="done-name" id="done-name"></div>
+    <p style="font-size:.8rem;color:#aab;margin-top:8px;">이 창을 닫아도 됩니다.</p>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ============================================================
+// ⚠️ 아래 URL을 Apps Script 웹 앱 배포 후 나온 URL로 교체하세요
+// ============================================================
+const SHEET_URL = 'https://script.google.com/macros/s/AKfycbwvOqibKBkzq3-XdjP6L376qGTPox2VFjV03eBkWXmxpjLQJ6qY4b-ON9oZaTBUR4xjCg/exec';
+
+let currentStep = 0;
+const TOTAL = 7;
+
+// ── 진행 바 ──
+function updateProgress() {
+  const pct = (currentStep / (TOTAL - 1)) * 100;
+  document.getElementById('progress-fill').style.width = pct + '%';
+  for (let i = 0; i < TOTAL; i++) {
+    const lbl = document.getElementById('lbl-' + i);
+    const dot = document.getElementById('dot-' + i);
+    lbl.className = 'progress-label';
+    dot.className = 'step-dot';
+    if (i < currentStep) { lbl.classList.add('done'); dot.classList.add('done'); }
+    else if (i === currentStep) { lbl.classList.add('active'); dot.classList.add('active'); }
+  }
+}
+
+function showStep(n) {
+  document.querySelectorAll('.step-section').forEach(s => s.classList.remove('active'));
+  document.getElementById('step-' + n).classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  updateProgress();
+}
+
+// ── 유효성 ──
+const validations = [
+  [
+    { id: 'f-number', check: () => document.getElementById('student-number').value.trim() !== '' },
+    { id: 'f-name',   check: () => document.getElementById('name').value.trim() !== '' },
+    { id: 'f-birth',  check: () => document.getElementById('birth-month').value !== '' && document.getElementById('birth-day').value !== '' },
+    { id: 'f-gender', check: () => !!document.querySelector('input[name="gender"]:checked') },
+    { id: 'f-phone',  check: () => document.getElementById('phone-mid').value.length === 4 && document.getElementById('phone-end').value.length === 4 },
+    { id: 'f-addr',   check: () => document.getElementById('addr-main').value.trim() !== '' },
+    { id: 'f-moved',  check: () => !!document.querySelector('input[name="moved"]:checked') },
+  ],
+  [
+    { id: 'f-family',      check: () => !!document.querySelector('input[name="family"]:checked') },
+    { id: 'f-sibling',     check: () => !!document.querySelector('input[name="sibling"]:checked') },
+    { id: 'f-family-talk', check: () => !!document.querySelector('input[name="family-talk"]:checked') },
+  ],
+  [
+    { id: 'f-likes',        check: () => !!document.querySelector('input[name="likes"]:checked') },
+    { id: 'f-leisure',      check: () => !!document.querySelector('input[name="leisure"]:checked') },
+    { id: 'f-leisure-time', check: () => !!document.querySelector('input[name="leisure-time"]:checked') },
+  ],
+  [
+    { id: 'f-friends',     check: () => !!document.querySelector('input[name="friends"]:checked') },
+    { id: 'f-friend-names', check: () => document.getElementById('friend-names').value.trim() !== '' },
+    { id: 'f-merit',        check: () => document.getElementById('merit-point').value !== '' },
+    { id: 'f-demerit',      check: () => document.getElementById('demerit-point').value !== '' },
+    { id: 'f-school-note',  check: () => document.getElementById('school-note').value.trim() !== '' },
+  ],
+  [
+    { id: 'f-study-time', check: () => !!document.querySelector('input[name="study-time"]:checked') },
+    { id: 'f-academy',    check: () => !!document.querySelector('input[name="academy"]:checked') },
+    { id: 'f-grade',    check: () => !!document.querySelector('input[name="grade-level"]:checked') },
+  ],
+  [
+    { id: 'f-stress',  check: () => !!document.querySelector('input[name="stress"]:checked') },
+    { id: 'f-confide', check: () => !!document.querySelector('input[name="confide"]:checked') },
+  ],
+  [
+    { id: 'f-job',         check: () => document.getElementById('job').value.trim() !== '' },
+    { id: 'f-highschool',  check: () => !!document.querySelector('input[name="highschool"]:checked') },
+    { id: 'f-career-talk', check: () => !!document.querySelector('input[name="career-talk"]:checked') },
+  ],
+];
+
+function validateStep(step) {
+  let ok = true;
+  (validations[step] || []).forEach(v => {
+    const field = document.getElementById(v.id);
+    if (!field) return;
+    if (v.check()) { field.classList.remove('invalid'); }
+    else { field.classList.add('invalid'); ok = false; }
+  });
+  return ok;
+}
+
+function nextStep() {
+  if (!validateStep(currentStep)) { showToast('⚠️ 필수 항목을 모두 입력해 주세요.'); return; }
+  if (currentStep < TOTAL - 1) { currentStep++; showStep(currentStep); }
+}
+function prevStep() {
+  if (currentStep > 0) { currentStep--; showStep(currentStep); }
+}
+
+// ── 슬라이더 ──
+function updateScore(rangeId, numId, emojiId, emojis) {
+  const val = parseInt(document.getElementById(rangeId).value);
+  document.getElementById(numId).textContent = val;
+  document.getElementById(emojiId).textContent = emojis[val - 1];
+}
+
+// ── 생년월일 ──
+function updateBirthDay() {
+  const month = document.getElementById('birth-month').value;
+  const daySel = document.getElementById('birth-day');
+  const prev = daySel.value;
+  daySel.innerHTML = '<option value="">일</option>';
+  if (!month) return;
+  const daysInMonth = new Date(2012, parseInt(month), 0).getDate();
+  for (let d = 1; d <= daysInMonth; d++) {
+    const val = String(d).padStart(2, '0');
+    const opt = document.createElement('option');
+    opt.value = val;
+    opt.textContent = d + '일';
+    if (val === prev) opt.selected = true;
+    daySel.appendChild(opt);
+  }
+}
+
+function getBirth() {
+  const m = document.getElementById('birth-month').value;
+  const d = document.getElementById('birth-day').value;
+  if (!m || !d) return '';
+  return `2012-${m}-${d}`;
+}
+
+// ── 이사 여부 토글 ──
+function toggleMoved() {
+  const sel = document.querySelector('input[name="moved"]:checked');
+  const box = document.getElementById('etc-moved');
+  if (!box) return;
+  box.classList.toggle('show', sel && sel.value === '있음');
+  if (!box.classList.contains('show')) {
+    document.getElementById('moved-detail').value = '';
+  }
+}
+
+// ── 형제자매 수 토글 (외동 선택 시 숨김) ──
+function toggleSiblingCount() {
+  const selected = document.querySelector('input[name="sibling"]:checked');
+  const box = document.getElementById('f-sibling-count');
+  if (!box) return;
+  if (selected && selected.value !== '외동') {
+    box.classList.add('show');
+  } else {
+    box.classList.remove('show');
+    document.querySelectorAll('input[name="sibling-count"]').forEach(r => r.checked = false);
+  }
+}
+
+// ── 기타 토글 ──
+function toggleEtc(el, targetId) {
+  const box = document.getElementById(targetId);
+  if (!box) return;
+  if (el.type === 'radio') {
+    // radio: 모든 etc 박스 숨기고 해당만 표시
+    box.classList.toggle('show', el.checked && el.value === '기타');
+  } else {
+    box.classList.toggle('show', el.checked);
+    if (!el.checked) {
+      const inp = box.querySelector('input');
+      if (inp) inp.value = '';
+    }
+  }
+}
+
+// radio 기타 변경 감지 (같은 name 그룹 내 다른 선택 시 숨기기)
+document.addEventListener('change', function(e) {
+  if (e.target.type === 'radio' && e.target.name === 'confide') {
+    const box = document.getElementById('etc-confide');
+    if (box) box.classList.toggle('show', e.target.value === '기타');
+  }
+});
+
+function getEtcText(checkboxId, etcTextId) {
+  const cb = document.getElementById(checkboxId);
+  if (cb && cb.checked) {
+    const txt = document.getElementById(etcTextId);
+    return txt && txt.value.trim() ? txt.value.trim() : '';
+  }
+  return '';
+}
+
+// ── 전화번호 자동 포커스 이동 ──
+function phoneInput(el, nextId) {
+  el.value = el.value.replace(/\D/g, '');
+  if (el.value.length === 4) document.getElementById(nextId).focus();
+}
+
+function getPhone(midId, endId) {
+  const mid = document.getElementById(midId).value.trim();
+  const end = document.getElementById(endId).value.trim();
+  if (!mid && !end) return '';
+  return `010-${mid}-${end}`;
+}
+
+
+const etcMap = {
+  'family':        { cbId: 'fam-etc', txtId: 'etc-family-text' },
+  'likes':         { cbId: 'lk-etc',  txtId: 'etc-likes-text'  },
+  'leisure':       { cbId: 'ls-etc',  txtId: 'etc-leisure-text' },
+  'school-hard':   { cbId: 'sh-6',    txtId: 'etc-school-text'  },
+  'stress-reason': { cbId: 'sr-6',    txtId: 'etc-stress-text'  },
+};
+
+function getChecked(name) {
+  const vals = [...document.querySelectorAll(`input[name="${name}"]:checked`)].map(el => el.value);
+  if (etcMap[name]) {
+    const { cbId, txtId } = etcMap[name];
+    const cb = document.getElementById(cbId);
+    const txt = document.getElementById(txtId);
+    if (cb && cb.checked && txt && txt.value.trim()) {
+      // Replace '기타' with '기타: 실제내용'
+      const idx = vals.indexOf('기타');
+      if (idx !== -1) vals[idx] = `기타(${txt.value.trim()})`;
+    }
+  }
+  return vals.join(', ');
+}
+
+function getRadio(name) {
+  const el = document.querySelector(`input[name="${name}"]:checked`);
+  if (!el) return '';
+  if (el.value === '기타' && name === 'confide') {
+    const txt = document.getElementById('etc-confide-text');
+    if (txt && txt.value.trim()) return `기타(${txt.value.trim()})`;
+  }
+  return el.value;
+}
+
+function getVal(id) {
+  const el = document.getElementById(id);
+  return el ? el.value.trim() : '';
+}
+
+// ── 제출 ──
+async function submitForm() {
+  if (!validateStep(6)) { showToast('⚠️ 필수 항목을 모두 입력해 주세요.'); return; }
+
+  const data = {
+    submitTime:    new Date().toLocaleString('ko-KR'),
+    classNum:      getVal('class-num'),
+    studentNumber: getVal('student-number'),
+    name:          getVal('name'),
+    birth:         getBirth(),
+    gender:        getRadio('gender'),
+    phone:         getPhone('phone-mid', 'phone-end'),
+    parentPhone:   getPhone('parent-mid', 'parent-end'),
+    addrMain:      getVal('addr-main'),
+    moved:         getRadio('moved'),
+    movedDetail:   getVal('moved-detail'),
+    addrDetail:    getVal('addr-detail'),
+    mbti:          getVal('mbti'),
+    familyMembers: getChecked('family'),
+    sibling:       getRadio('sibling'),
+    siblingCount:  getRadio('sibling-count'),
+    familyTalk:    getRadio('family-talk'),
+    familyNote:    getVal('family-note'),
+    likes:         getChecked('likes'),
+    leisure:       getChecked('leisure'),
+    leisureTime:   getRadio('leisure-time'),
+    hobby:         getVal('hobby'),
+    schoolHappy:   getVal('school-happy'),
+    friends:       getRadio('friends'),
+    schoolHard:    getChecked('school-hard'),
+    friendNames:   getVal('friend-names'),
+    meritPoint:    getVal('merit-point'),
+    demeritPoint:  getVal('demerit-point'),
+    schoolNote:    getVal('school-note'),
+    studyTime:     getRadio('study-time'),
+    hardSubject:   getVal('hard-subject'),
+    favSubject:    getVal('fav-subject'),
+    academy:       getRadio('academy'),
+    gradeScore:    getRadio('grade-level'),
+    mood:          getVal('mood-score'),
+    stress:        getRadio('stress'),
+    stressReason:  getChecked('stress-reason'),
+    confide:       getRadio('confide'),
+    mentalNote:    getVal('mental-note'),
+    job:           getVal('job'),
+    jobReason:     getVal('job-reason'),
+    highschool:    getRadio('highschool'),
+    careerTalk:    getRadio('career-talk'),
+  };
+
+  // URL 미설정 시 안내
+  if (SHEET_URL === 'YOUR_APPS_SCRIPT_WEB_APP_URL') {
+    showToast('⚠️ Apps Script URL을 설정해 주세요.');
+    document.getElementById('error-banner').classList.add('show');
+    document.getElementById('error-banner').innerHTML =
+      '⚠️ <strong>SHEET_URL</strong>을 Apps Script 웹 앱 배포 URL로 교체해야 전송됩니다.<br>' +
+      '아래 안내를 따라 배포 후 HTML 파일의 <code>SHEET_URL</code> 값을 수정해 주세요.';
+    return;
+  }
+
+  // 로딩 표시
+  const overlay = document.getElementById('overlay');
+  const submitBtn = document.getElementById('submit-btn');
+  overlay.classList.add('show');
+  submitBtn.disabled = true;
+
+  try {
+    // GET + URLSearchParams 방식 (Apps Script no-cors 가장 안정적)
+    const params = new URLSearchParams();
+    Object.entries(data).forEach(([k, v]) => params.append(k, v ?? ''));
+    const url = SHEET_URL + '?' + params.toString();
+
+    // iframe 방식으로 전송 (CORS 완전 우회)
+    const iframe = document.createElement('iframe');
+    iframe.style.display = 'none';
+    iframe.name = 'submit-iframe';
+    document.body.appendChild(iframe);
+
+    const form = document.createElement('form');
+    form.method = 'POST';
+    form.action = SHEET_URL;
+    form.target = 'submit-iframe';
+    Object.entries(data).forEach(([k, v]) => {
+      const input = document.createElement('input');
+      input.type = 'hidden';
+      input.name = k;
+      input.value = v ?? '';
+      form.appendChild(input);
+    });
+    document.body.appendChild(form);
+    form.submit();
+
+    // 2초 후 완료 화면 (iframe 응답 기다릴 필요 없음)
+    setTimeout(() => {
+      overlay.classList.remove('show');
+      document.getElementById('form-wrap').style.display = 'none';
+      document.getElementById('progress-wrap').style.display = 'none';
+      const done = document.getElementById('done-screen');
+      done.style.display = 'block';
+      document.getElementById('done-name').textContent =
+        `${data.name} 학생의 자료가 선생님께 전달되었습니다 ✅`;
+      form.remove();
+      iframe.remove();
+    }, 2000);
+
+  } catch (err) {
+    overlay.classList.remove('show');
+    submitBtn.disabled = false;
+    document.getElementById('error-banner').classList.add('show');
+    showToast('❌ 전송 실패. 잠시 후 다시 시도해 주세요.');
+  }
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2800);
+}
+
+showStep(0);
+</script>
+</body>
+</html>
